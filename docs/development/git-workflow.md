@@ -8,7 +8,7 @@ Chimei では GitHub Flow を採用する。`main` を唯一の恒久ブラン�
 
 ## コミットと Pull Request
 
-コミットメッセージは Conventional Commits に準拠する。コミットメッセージと PR のタイトル・本文は原則として英語で書く。
+コミットメッセージは Conventional Commits に準拠する。コミットメッセージと PR のタイトルは原則として英語で書く。PR の本文（説明欄）は日本語で書く。
 
 変更は原則として Pull Request（PR）経由で `main` に取り込む。Squash and merge を標準とし、マージ後は作業ブランチを削除する。個人で運営する初期段階のプロジェクトに合わせ、必須レビューや複数段階の承認は設けない。
 
