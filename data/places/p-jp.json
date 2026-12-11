@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "place": {
+    "id": "p-jp",
+    "inclusionBasis": "m49",
+    "m49": "392",
+    "sourceIds": [
+      "s-jp-m49"
+    ],
+    "publication": {
+      "status": "pending"
+    }
+  },
+  "names": [
+    {
+      "id": "n-jp-ja",
+      "text": "日本",
+      "languageTag": "ja",
+      "roles": [
+        "endonym",
+        "common"
+      ],
+      "form": "short",
+      "status": "reviewed",
+      "sourceIds": [
+        "s-jp-diet",
+        "s-jp-jpf"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "n-jp-en",
+      "text": "Japan",
+      "languageTag": "en",
+      "roles": [
+        "common"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-jp-m49"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    }
+  ],
+  "pronunciations": [
+    {
+      "id": "r-jp-nihon",
+      "nameId": "n-jp-ja",
+      "method": "documented_reading",
+      "reading": "にほん",
+      "status": "reviewed",
+      "sourceIds": [
+        "s-jp-diet",
+        "s-jp-jpf",
+        "s-jp-pcgn"
+      ],
+      "publication": {
+        "status": "pending"
+      },
+      "renderings": [
+        {
+          "id": "r-jp-nihon-kana",
+          "text": "ニホン",
+          "languageTag": "ja-Kana",
+          "status": "reviewed",
+          "sourceIds": [
+            "s-jp-diet",
+            "s-jp-jpf",
+            "s-jp-pcgn"
+          ],
+          "publication": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r-jp-nippon",
+      "nameId": "n-jp-ja",
+      "method": "documented_reading",
+      "reading": "にっぽん",
+      "status": "reviewed",
+      "sourceIds": [
+        "s-jp-diet",
+        "s-jp-jpf"
+      ],
+      "publication": {
+        "status": "pending"
+      },
+      "renderings": [
+        {
+          "id": "r-jp-nippon-kana",
+          "text": "ニッポン",
+          "languageTag": "ja-Kana",
+          "status": "reviewed",
+          "sourceIds": [
+            "s-jp-diet",
+            "s-jp-jpf"
+          ],
+          "publication": {
+            "status": "pending"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-jp-m49",
+      "title": "UNSD M49",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-jp-diet",
+      "title": "日本国号に関する政府答弁",
+      "url": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b171570.htm",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-jp-jpf",
+      "title": "国際交流基金『いろどり』初中級 第1課",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/pre-intermediate/pdf/ZZ_L01.pdf#page=21",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-jp-pcgn",
+      "title": "PCGN Japan Toponymic Factfile",
+      "url": "https://assets.publishing.service.gov.uk/media/698dca9e7149b335a315b342/Japan_factfile.pdf#page=1",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    }
+  ],
+  "defaults": {
+    "jaNameId": "n-jp-ja",
+    "enNameId": "n-jp-en",
+    "endonymNameId": "n-jp-ja",
+    "endonymReason": "日本語の現地名と日本語慣用名を同じ名称に紐付ける。",
+    "kana": {
+      "pronunciationId": "r-jp-nihon",
+      "renderingId": "r-jp-nihon-kana"
+    },
+    "pronunciationReason": "一般的な用法から「ニホン」を選び、「ニッポン」も詳細用に保持する。"
+  }
+}

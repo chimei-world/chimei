@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "place": {
+    "id": "p-ge",
+    "inclusionBasis": "m49",
+    "m49": "268",
+    "sourceIds": [
+      "s-ge-m49"
+    ],
+    "publication": {
+      "status": "pending"
+    }
+  },
+  "names": [
+    {
+      "id": "n-ge-ka",
+      "text": "საქართველო",
+      "languageTag": "ka",
+      "roles": [
+        "endonym"
+      ],
+      "form": "short",
+      "status": "reviewed",
+      "sourceIds": [
+        "s-ge-constitution",
+        "s-ge-aji"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "n-ge-ja",
+      "text": "ジョージア",
+      "languageTag": "ja",
+      "roles": [
+        "common"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-ge-mofa"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "n-ge-en",
+      "text": "Georgia",
+      "languageTag": "en",
+      "roles": [
+        "common"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-ge-m49"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    }
+  ],
+  "pronunciations": [
+    {
+      "id": "r-ge-sakartvelo",
+      "nameId": "n-ge-ka",
+      "method": "source_ipa",
+      "ipa": "[säkʰäɾtʰʷe̞ɫo̞]",
+      "status": "provisional",
+      "sourceIds": [
+        "s-ge-ipa"
+      ],
+      "publication": {
+        "status": "pending"
+      },
+      "renderings": [
+        {
+          "id": "r-ge-sakartvelo-kana",
+          "text": "サカルトヴェロ",
+          "languageTag": "ja-Kana",
+          "status": "provisional",
+          "sourceIds": [
+            "s-ge-ipa",
+            "s-ge-aji"
+          ],
+          "publication": {
+            "status": "pending"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-ge-m49",
+      "title": "UNSD M49",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-ge-mofa",
+      "title": "外務省 国・地域",
+      "url": "https://www.mofa.go.jp/mofaj/area/index.html",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-ge-constitution",
+      "title": "ジョージア憲法第2条",
+      "url": "https://info.parliament.ge/file/1/OpenFile/7837#page=1",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-ge-aji",
+      "title": "立命館大学アジア・日本研究所『ジョージアという国』",
+      "url": "https://www.ritsumei.ac.jp/research/aji/asia_map_vol01/georgia/country/",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-ge-ipa",
+      "title": "Wiktionary საქართველო, Georgian pronunciation",
+      "url": "https://en.wiktionary.org/wiki/%E1%83%A1%E1%83%90%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%94%E1%83%9A%E1%83%9D#Georgian",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    }
+  ],
+  "defaults": {
+    "jaNameId": "n-ge-ja",
+    "enNameId": "n-ge-en",
+    "endonymNameId": "n-ge-ka",
+    "endonymReason": "憲法に記載されたジョージア語の国名。",
+    "kana": {
+      "pronunciationId": "r-ge-sakartvelo",
+      "renderingId": "r-ge-sakartvelo-kana"
+    },
+    "pronunciationReason": "IPA と原語を併記した既存音写を根拠とする暫定案。"
+  }
+}

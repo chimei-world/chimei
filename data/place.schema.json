@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chimei place record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "place",
+    "names",
+    "pronunciations",
+    "sources",
+    "defaults"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "place": {
+      "$ref": "#/$defs/place"
+    },
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/name"
+      }
+    },
+    "pronunciations": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/pronunciation"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "defaults": {
+      "$ref": "#/$defs/defaults"
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "languageTag": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "sourceIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "publication": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "const": "pending"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "rightsSourceId"
+          ],
+          "properties": {
+            "status": {
+              "const": "approved"
+            },
+            "rightsSourceId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "inclusionBasis",
+        "sourceIds",
+        "publication"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "inclusionBasis": {
+          "enum": [
+            "m49",
+            "explicit_addition"
+          ]
+        },
+        "m49": {
+          "type": "string",
+          "pattern": "^[0-9]{3}$"
+        },
+        "isoAlpha2": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "scopeNote": {
+          "$ref": "#/$defs/text"
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        }
+      }
+    },
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "languageTag",
+        "roles",
+        "sourceIds",
+        "publication",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "languageTag": {
+          "$ref": "#/$defs/languageTag"
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "endonym",
+              "common"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "form": {
+          "enum": [
+            "short",
+            "long"
+          ]
+        },
+        "usageNote": {
+          "$ref": "#/$defs/text"
+        },
+        "explanations": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/explanation"
+          }
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "provisional",
+            "reviewed"
+          ]
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "text",
+        "sourceIds",
+        "publication",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "meaning",
+            "etymology",
+            "naming_history"
+          ]
+        },
+        "text": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ja",
+            "en"
+          ],
+          "properties": {
+            "ja": {
+              "$ref": "#/$defs/text"
+            },
+            "en": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "provisional",
+            "reviewed"
+          ]
+        }
+      }
+    },
+    "pronunciation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nameId",
+        "method",
+        "renderings",
+        "sourceIds",
+        "publication",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "nameId": {
+          "$ref": "#/$defs/id"
+        },
+        "method": {
+          "enum": [
+            "documented_reading",
+            "source_ipa",
+            "source_audio",
+            "transcribed_audio"
+          ]
+        },
+        "ipa": {
+          "$ref": "#/$defs/text"
+        },
+        "reading": {
+          "$ref": "#/$defs/text"
+        },
+        "audioSourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "languageTag": {
+          "$ref": "#/$defs/languageTag"
+        },
+        "renderings": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/rendering"
+          }
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "provisional",
+            "reviewed"
+          ]
+        }
+      }
+    },
+    "rendering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "languageTag",
+        "sourceIds",
+        "publication",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "languageTag": {
+          "const": "ja-Kana"
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "publication": {
+          "$ref": "#/$defs/publication"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "provisional",
+            "reviewed"
+          ]
+        }
+      }
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title",
+            "url",
+            "accessedOn",
+            "usage"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "url": {
+              "$ref": "#/$defs/url"
+            },
+            "accessedOn": {
+              "type": "string",
+              "format": "date"
+            },
+            "usage": {
+              "const": "reference"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title",
+            "url",
+            "accessedOn",
+            "usage",
+            "license",
+            "termsUrl",
+            "attribution"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "url": {
+              "$ref": "#/$defs/url"
+            },
+            "accessedOn": {
+              "type": "string",
+              "format": "date"
+            },
+            "usage": {
+              "const": "redistribution"
+            },
+            "license": {
+              "$ref": "#/$defs/text"
+            },
+            "termsUrl": {
+              "$ref": "#/$defs/url"
+            },
+            "attribution": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jaNameId",
+        "enNameId"
+      ],
+      "properties": {
+        "jaNameId": {
+          "$ref": "#/$defs/id"
+        },
+        "enNameId": {
+          "$ref": "#/$defs/id"
+        },
+        "endonymNameId": {
+          "$ref": "#/$defs/id"
+        },
+        "kana": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pronunciationId",
+            "renderingId"
+          ],
+          "properties": {
+            "pronunciationId": {
+              "$ref": "#/$defs/id"
+            },
+            "renderingId": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "endonymReason": {
+          "$ref": "#/$defs/text"
+        },
+        "pronunciationReason": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}
