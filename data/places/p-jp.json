@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "place": {
     "id": "p-jp",
     "inclusionBasis": "m49",
@@ -8,7 +8,8 @@
       "s-jp-m49"
     ],
     "publication": {
-      "status": "pending"
+      "basis": "factual",
+      "reason": "国・地域と個別の M49 コードを照合した。"
     }
   },
   "names": [
@@ -27,7 +28,8 @@
         "s-jp-jpf"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     },
     {
@@ -43,7 +45,8 @@
         "s-jp-m49"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     }
   ],
@@ -60,7 +63,8 @@
         "s-jp-pcgn"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "出典で日本語国名の個別の仮名の読みを照合した。"
       },
       "renderings": [
         {
@@ -74,7 +78,8 @@
             "s-jp-pcgn"
           ],
           "publication": {
-            "status": "pending"
+            "basis": "original",
+            "reason": "文献で確認したひらがなの読みを Chimei でカタカナに変換した。"
           }
         }
       ]
@@ -90,7 +95,8 @@
         "s-jp-jpf"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "出典で日本語国名の個別の仮名の読みを照合した。"
       },
       "renderings": [
         {
@@ -103,7 +109,8 @@
             "s-jp-jpf"
           ],
           "publication": {
-            "status": "pending"
+            "basis": "original",
+            "reason": "文献で確認したひらがなの読みを Chimei でカタカナに変換した。"
           }
         }
       ]

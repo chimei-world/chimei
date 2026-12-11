@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "place": {
     "id": "p-nz",
     "inclusionBasis": "m49",
@@ -8,7 +8,8 @@
       "s-nz-m49"
     ],
     "publication": {
-      "status": "pending"
+      "basis": "factual",
+      "reason": "国・地域と個別の M49 コードを照合した。"
     }
   },
   "names": [
@@ -27,7 +28,8 @@
         "s-nz-te-aka"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名とマオリ語での用法を照合し、用法を Chimei で要約した。"
       }
     },
     {
@@ -43,7 +45,8 @@
         "s-nz-mofa"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     },
     {
@@ -59,7 +62,8 @@
         "s-nz-m49"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     }
   ],
