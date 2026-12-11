@@ -8,7 +8,7 @@
 | JSON、JSON Schema、Ajv | 1国・地域単位で差分をレビューでき、ブラウザーや他の利用者でも扱える。型や必須項目はスキーマ、複数レコードにまたがるルールは TypeScript で検証する。 |
 | GitHub Actions | PR と `main` の更新時に、固定した依存関係で型チェック、データ検証、テスト、静的ビルドを実行する。 |
 | MapLibre GL JS、Natural Earth、GeoJSON | [世界地図プロトタイプ](world-map-prototype.md)で採用。Natural Earth の国・地域ポリゴンを GeoJSON で保持し、MapLibre GL JS で描画する。 |
-| Cloudflare Workers Static Assets | 将来の配信先候補。生成された `dist/` を静的資産として配信する構成を想定する。 |
+| Cloudflare Workers Static Assets | [開発・PRレビュー環境](cloudflare-review-environments.md)で採用。生成した `dist/` を静的資産として配信する。 |
 
 ## データ正本
 

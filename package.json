@@ -12,6 +12,9 @@
     "validate:data": "node scripts/validate-data.ts",
     "test": "node --test scripts/place-data.test.ts scripts/atlas.test.ts",
     "build": "astro build",
+    "build:review": "astro build --mode review && node scripts/review-headers.mjs",
+    "cloudflare:build": "pnpm check && pnpm validate:data && pnpm test && pnpm build:review",
+    "cloudflare:dev": "pnpm build:review && wrangler dev --local --ip 127.0.0.1 --port 8787",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -24,6 +27,7 @@
     "@astrojs/check": "^0.9.12",
     "@types/geojson": "^7946.0.16",
     "@types/node": "^24.0.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "wrangler": "4.171.0"
   }
 }

@@ -3,6 +3,9 @@ import '../styles/atlas.css'
 
 const dataUrl = `${import.meta.env.BASE_URL}data/places.json`
 const geographyUrl = `${import.meta.env.BASE_URL}geography/world.geojson`
+const reviewBuild = import.meta.env.MODE === 'review'
+const buildSha = process.env.WORKERS_CI_COMMIT_SHA
+const commit = buildSha && /^[0-9a-f]{40}$/i.test(buildSha) ? buildSha : undefined
 const glyphs = [
   ['ラテン文字', 'fi', 'Suomi', '-132,54'],
   ['漢字', 'ja', '日本', '-51,54'],
@@ -26,6 +29,12 @@ const glyphs = [
       <div>
         <div class="site-title"><h1>Chimei</h1><span lang="en">World Endonym Atlas</span></div>
         <p lang="en">One World, Many Names.</p>
+        {reviewBuild && (
+          <p class="review-build">
+            開発・レビュー版
+            {commit && <> · <a href={`https://github.com/chimei-world/chimei/commit/${commit}`} title={commit}><code>{commit.slice(0, 12)}</code></a></>}
+          </p>
+        )}
       </div>
       <a class="json-link" href={dataUrl}>公開データ（JSON）</a>
     </header>
