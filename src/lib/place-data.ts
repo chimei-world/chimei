@@ -6,8 +6,8 @@ import addFormats from 'ajv-formats'
 import schema from '../../data/place.schema.json' with { type: 'json' }
 
 type Publication =
-  | { status: 'pending' }
-  | { status: 'approved'; rightsSourceId: string }
+  | { basis: 'factual' | 'original' | 'pending' | 'restricted'; reason: string }
+  | { basis: 'licensed'; rightsSourceId: string }
 
 type Evidence = { sourceIds: string[]; publication: Publication }
 type Editorial = Evidence & { status: 'draft' | 'provisional' | 'reviewed' }
@@ -55,7 +55,7 @@ type Defaults = {
 }
 
 type PlaceRecord = {
-  schemaVersion: 1
+  schemaVersion: 2
   place: Place
   names: Name[]
   pronunciations: Pronunciation[]
@@ -67,7 +67,7 @@ const ajv = new Ajv2020({ allErrors: true })
 addFormats(ajv)
 const validateShape = ajv.compile<PlaceRecord>(schema)
 
-const evidenceFor = (record: PlaceRecord): Evidence[] => [
+const evidenceFor = (record: Pick<PlaceRecord, 'place' | 'names' | 'pronunciations'>): Evidence[] => [
   record.place,
   ...record.names,
   ...record.names.flatMap((name) => name.explanations ?? []),
@@ -105,11 +105,11 @@ function validateReferences(record: PlaceRecord) {
     for (const sourceId of value.sourceIds) {
       if (!sourcesById.has(sourceId)) throw new Error(`Unknown source: ${sourceId}`)
     }
-    if (value.publication.status === 'approved') {
+    if (value.publication.basis === 'licensed') {
       const { rightsSourceId } = value.publication
       if (!value.sourceIds.includes(rightsSourceId) ||
         sourcesById.get(rightsSourceId)?.usage !== 'redistribution') {
-        throw new Error(`Approval requires a cited redistribution source: ${rightsSourceId}`)
+        throw new Error(`Licensed data requires a cited redistribution source: ${rightsSourceId}`)
       }
     }
   }
@@ -191,12 +191,12 @@ export function loadPlaces(directory = pathToFileURL(resolve('data/places') + se
   })
 }
 
-function publishable(value: Editorial) {
-  return value.status !== 'draft' && value.publication.status === 'approved'
+function publishable({ publication, status }: Evidence & { status?: Editorial['status'] }) {
+  return status !== 'draft' && publication.basis !== 'pending' && publication.basis !== 'restricted'
 }
 
 export function publicPlace(record: PlaceRecord) {
-  if (record.place.publication.status !== 'approved') return undefined
+  if (!publishable(record.place)) return undefined
 
   const names = record.names.filter(publishable).map((name) => ({
     ...name,
@@ -204,7 +204,6 @@ export function publicPlace(record: PlaceRecord) {
   }))
   const nameIds = new Set(names.map(({ id }) => id))
   const { jaNameId, enNameId, endonymNameId, kana } = record.defaults
-  if (!nameIds.has(jaNameId) || !nameIds.has(enNameId)) return undefined
 
   const pronunciations = record.pronunciations
     .filter((reading) => nameIds.has(reading.nameId) && publishable(reading))
@@ -219,7 +218,12 @@ export function publicPlace(record: PlaceRecord) {
     ...record,
     names,
     pronunciations,
-    defaults: { jaNameId, enNameId, endonymNameId: publicEndonym, kana: publicKana },
+    defaults: {
+      jaNameId: nameIds.has(jaNameId) ? jaNameId : undefined,
+      enNameId: nameIds.has(enNameId) ? enNameId : undefined,
+      endonymNameId: publicEndonym,
+      kana: publicKana,
+    },
   }
   const usedSources = new Set(evidenceFor(output).flatMap(({ sourceIds }) => sourceIds))
   return { ...output, sources: record.sources.filter(({ id }) => usedSources.has(id)) }

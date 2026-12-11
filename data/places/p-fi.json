@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "place": {
     "id": "p-fi",
     "inclusionBasis": "m49",
@@ -8,7 +8,8 @@
       "s-fi-m49"
     ],
     "publication": {
-      "status": "pending"
+      "basis": "factual",
+      "reason": "国・地域と個別の M49 コードを照合した。"
     }
   },
   "names": [
@@ -27,7 +28,8 @@
         "s-fi-kotus-guide"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     },
     {
@@ -43,7 +45,8 @@
         "s-fi-kotus"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     },
     {
@@ -59,7 +62,8 @@
         "s-fi-mofa-fi"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     },
     {
@@ -75,7 +79,8 @@
         "s-fi-m49"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     }
   ],
@@ -90,7 +95,8 @@
         "s-fi-ipa"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "licensed",
+        "rightsSourceId": "s-fi-ipa"
       },
       "renderings": [
         {
@@ -102,7 +108,8 @@
             "s-fi-ipa"
           ],
           "publication": {
-            "status": "pending"
+            "basis": "original",
+            "reason": "フィンランド語の IPA を根拠に Chimei で二重母音をカタカナに写した。"
           }
         }
       ]
@@ -147,9 +154,12 @@
     {
       "id": "s-fi-ipa",
       "title": "Wiktionary Suomi, Finnish pronunciation",
-      "url": "https://en.wiktionary.org/wiki/Suomi#Finnish",
+      "url": "https://en.wiktionary.org/w/index.php?title=Suomi&oldid=96128162#Finnish",
       "accessedOn": "2026-12-11",
-      "usage": "reference"
+      "usage": "redistribution",
+      "license": "CC BY-SA 4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "英語版 Wiktionary「Suomi（フィンランド語）」の執筆者。発音節の IPA を改変せず抜粋。出典 URL の版履歴を参照。"
     }
   ],
   "defaults": {

@@ -24,6 +24,6 @@ pnpm dev
 
 ## 地名データ
 
-正本は `data/places/` の1国・地域1ファイルです。変更後は `pnpm validate:data` を実行してください。サイトから配布する `/data/places.json` は検証済みの正本から生成されます。現時点では4か国のサンプルすべてが再配布条件の確認待ちなので、公開 JSON の `places` は空です。
+正本は `data/places/` の1国・地域1ファイルです。変更後は `pnpm validate:data` を実行してください。サイトから配布する `/data/places.json` は、検証済みの正本から公開根拠のある値を抽出して生成します。現在は4か国の名称・コードと、根拠が確認できた読み・音写を収録しています。
 
 データ形式、公開条件と技術選定の詳細は[実装基盤](docs/development/implementation-foundation.md)、採録の判断は[編集方針](docs/editorial-policy.md)、変更の取り込みは[Git 運用方針](docs/development/git-workflow.md)を参照してください。

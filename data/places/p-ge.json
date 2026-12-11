@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "place": {
     "id": "p-ge",
     "inclusionBasis": "m49",
@@ -8,7 +8,8 @@
       "s-ge-m49"
     ],
     "publication": {
-      "status": "pending"
+      "basis": "factual",
+      "reason": "国・地域と個別の M49 コードを照合した。"
     }
   },
   "names": [
@@ -26,7 +27,8 @@
         "s-ge-aji"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     },
     {
@@ -42,7 +44,8 @@
         "s-ge-mofa"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     },
     {
@@ -58,7 +61,8 @@
         "s-ge-m49"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "factual",
+        "reason": "個別の国名と使用言語を出典で照合した。"
       }
     }
   ],
@@ -73,7 +77,8 @@
         "s-ge-ipa"
       ],
       "publication": {
-        "status": "pending"
+        "basis": "licensed",
+        "rightsSourceId": "s-ge-ipa"
       },
       "renderings": [
         {
@@ -86,7 +91,8 @@
             "s-ge-aji"
           ],
           "publication": {
-            "status": "pending"
+            "basis": "original",
+            "reason": "ジョージア語の IPA から Chimei で音写を選定し、既存の表記例で照合した。"
           }
         }
       ]
@@ -124,9 +130,12 @@
     {
       "id": "s-ge-ipa",
       "title": "Wiktionary საქართველო, Georgian pronunciation",
-      "url": "https://en.wiktionary.org/wiki/%E1%83%A1%E1%83%90%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%94%E1%83%9A%E1%83%9D#Georgian",
+      "url": "https://en.wiktionary.org/w/index.php?title=%E1%83%A1%E1%83%90%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%94%E1%83%9A%E1%83%9D&oldid=89597480#Georgian",
       "accessedOn": "2026-12-11",
-      "usage": "reference"
+      "usage": "redistribution",
+      "license": "CC BY-SA 4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "英語版 Wiktionary「საქართველო（ジョージア語）」の執筆者。発音節の IPA を改変せず抜粋。出典 URL の版履歴を参照。"
     }
   ],
   "defaults": {
