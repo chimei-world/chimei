@@ -1,5 +1,18 @@
 ---
+import '../styles/atlas.css'
+
 const dataUrl = `${import.meta.env.BASE_URL}data/places.json`
+const geographyUrl = `${import.meta.env.BASE_URL}geography/world.geojson`
+const glyphs = [
+  ['ラテン文字', 'fi', 'Suomi', '-132,54'],
+  ['漢字', 'ja', '日本', '-51,54'],
+  ['カタカナ', 'ja-Kana', 'サカルトヴェロ', '37,54'],
+  ['ジョージア文字', 'ka', 'საქართველო', '120,54'],
+  ['デーヴァナーガリー文字', 'hi', 'भारत', '-132,-17'],
+  ['アラビア文字', 'ar', 'مصر', '-51,-17'],
+  ['ゲエズ文字', 'am', 'ኢትዮጵያ', '37,-17'],
+  ['タイ文字', 'th', 'ประเทศไทย', '120,-17'],
+]
 ---
 <!doctype html>
 <html lang="ja">
@@ -9,10 +22,54 @@ const dataUrl = `${import.meta.env.BASE_URL}data/places.json`
     <title>Chimei — World Endonym Atlas</title>
   </head>
   <body>
-    <main>
-      <h1>Chimei</h1>
-      <p>世界の国・地域の現地名と読みを集めるオープンな地名アトラス。</p>
-      <a href={dataUrl}>公開データ（JSON）</a>
+    <header class="site-header">
+      <div>
+        <div class="site-title"><h1>Chimei</h1><span lang="en">World Endonym Atlas</span></div>
+        <p lang="en">One World, Many Names.</p>
+      </div>
+      <a class="json-link" href={dataUrl}>公開データ（JSON）</a>
+    </header>
+    <main id="atlas" data-places-url={dataUrl} data-geography-url={geographyUrl}>
+      <section class="map-card" aria-label="国・地域を探す">
+        <div class="map-toolbar">
+          <div class="mode-switch" role="group" aria-label="地図のラベル表記">
+            <button type="button" data-label-mode="endonym" aria-pressed="true">現地語</button>
+            <button type="button" data-label-mode="katakana" aria-pressed="false">カタカナ</button>
+            <button type="button" data-label-mode="japanese" aria-pressed="false">日本語</button>
+            <button type="button" data-label-mode="english" aria-pressed="false" lang="en">English</button>
+          </div>
+          <div class="map-actions">
+            <select id="country-select" aria-label="国・地域を選択" disabled>
+              <option value="">国・地域を選択</option>
+            </select>
+            <button type="button" id="world-reset" disabled>世界全体</button>
+          </div>
+        </div>
+        <div class="map-frame">
+          <div id="world-map" aria-label="世界地図"></div>
+          <p id="map-status" role="status">地図を読み込んでいます。</p>
+        </div>
+        <p class="map-credit">
+          地理データ <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" lang="en">Natural Earth</a>
+          · 実効支配に基づく境界
+        </p>
+      </section>
+      <section id="country-detail" class="detail-panel" aria-labelledby="country-heading" aria-live="polite">
+        <h2 id="country-heading">国・地域の詳細</h2>
+        <p class="muted">地図または一覧で国・地域を選択してください。</p>
+      </section>
+      <section id="font-test" class="detail-panel" aria-labelledby="font-test-heading" hidden>
+        <h2 id="font-test-heading">文字表示テスト</h2>
+        <ul class="font-specimens">
+          {glyphs.map(([script, lang, text, coordinates]) => (
+            <li data-coordinates={coordinates}><span>{script}</span><bdi lang={lang}>{text}</bdi></li>
+          ))}
+        </ul>
+      </section>
+      <noscript><p>地図の操作にはJavaScriptが必要です。公開データは上のリンクから閲覧できます。</p></noscript>
     </main>
+    <script>
+      import '../scripts/world-map'
+    </script>
   </body>
 </html>

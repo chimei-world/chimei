@@ -7,7 +7,7 @@
 | Astro、TypeScript、pnpm | ページと配布 JSON をビルド時に生成する。TypeScript で参照処理を検査し、Node.js 24 と pnpm のロックファイルでローカルと CI の環境を揃える。 |
 | JSON、JSON Schema、Ajv | 1国・地域単位で差分をレビューでき、ブラウザーや他の利用者でも扱える。型や必須項目はスキーマ、複数レコードにまたがるルールは TypeScript で検証する。 |
 | GitHub Actions | PR と `main` の更新時に、固定した依存関係で型チェック、データ検証、テスト、静的ビルドを実行する。 |
-| MapLibre GL JS、Natural Earth、GeoJSON | 世界地図プロトタイプの候補。MapLibre はラベル切替を行う地図描画、Natural Earth は世界規模の地理データ、GeoJSON は地物と地名の対応を確認する交換形式として検討する。地図ライブラリと地理データの導入は次の段階。 |
+| MapLibre GL JS、Natural Earth、GeoJSON | [世界地図プロトタイプ](world-map-prototype.md)で採用。Natural Earth の国・地域ポリゴンを GeoJSON で保持し、MapLibre GL JS で描画する。 |
 | Cloudflare Workers Static Assets | 将来の配信先候補。生成された `dist/` を静的資産として配信する構成を想定する。 |
 
 ## データ正本

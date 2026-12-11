@@ -10,17 +10,19 @@
     "dev": "astro dev",
     "check": "astro check",
     "validate:data": "node scripts/validate-data.ts",
-    "test": "node --test scripts/place-data.test.ts",
+    "test": "node --test scripts/place-data.test.ts scripts/atlas.test.ts",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "astro": "^7.5.0"
+    "astro": "^7.5.0",
+    "maplibre-gl": "^6.21.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^24.0.0",
     "typescript": "~5.9.3"
   }

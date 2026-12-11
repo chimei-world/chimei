@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-開発サーバーは既定で `http://localhost:4321` に起動します。
+開発サーバーは既定で `http://localhost:4321` に起動します。地図の表記切替、国・地域の選択、出典の確認を試せます。操作手順と文字表示の確認方法は[世界地図プロトタイプ](docs/development/world-map-prototype.md)を参照してください。
 
 | コマンド | 用途 |
 | --- | --- |
