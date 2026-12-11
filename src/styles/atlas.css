@@ -32,6 +32,7 @@ a { color: var(--accent); text-underline-offset: .18em; }
 .site-title span, .site-header p, .json-link { font-size: .8rem; }
 .site-title span, .site-header p { color: var(--muted); }
 .site-header p { margin: .35rem 0 0; }
+.site-header .review-build { color: var(--accent); font-weight: 650; }
 .json-link { flex-shrink: 0; }
 #atlas { padding-bottom: 2rem; }
 
