@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "place": {
+    "id": "p-fi",
+    "inclusionBasis": "m49",
+    "m49": "246",
+    "sourceIds": [
+      "s-fi-m49"
+    ],
+    "publication": {
+      "status": "pending"
+    }
+  },
+  "names": [
+    {
+      "id": "n-fi-fi",
+      "text": "Suomi",
+      "languageTag": "fi",
+      "roles": [
+        "endonym"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-fi-kotus",
+        "s-fi-kotus-list",
+        "s-fi-kotus-guide"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "n-fi-sv",
+      "text": "Finland",
+      "languageTag": "sv",
+      "roles": [
+        "endonym"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-fi-kotus"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "n-fi-ja",
+      "text": "フィンランド",
+      "languageTag": "ja",
+      "roles": [
+        "common"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-fi-mofa-fi"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "n-fi-en",
+      "text": "Finland",
+      "languageTag": "en",
+      "roles": [
+        "common"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-fi-m49"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    }
+  ],
+  "pronunciations": [
+    {
+      "id": "r-fi-suomi",
+      "nameId": "n-fi-fi",
+      "method": "source_ipa",
+      "ipa": "/ˈsuo̯mi/",
+      "status": "provisional",
+      "sourceIds": [
+        "s-fi-ipa"
+      ],
+      "publication": {
+        "status": "pending"
+      },
+      "renderings": [
+        {
+          "id": "r-fi-suomi-kana",
+          "text": "スオミ",
+          "languageTag": "ja-Kana",
+          "status": "provisional",
+          "sourceIds": [
+            "s-fi-ipa"
+          ],
+          "publication": {
+            "status": "pending"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s-fi-m49",
+      "title": "UNSD M49",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-fi-mofa-fi",
+      "title": "外務省 フィンランド共和国",
+      "url": "https://www.mofa.go.jp/mofaj/area/finland/index.html",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-fi-kotus",
+      "title": "Kotus Suomi-Finland",
+      "url": "https://kotus.fi/kolumni/suomi-finland/",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-fi-kotus-list",
+      "title": "Kotus Maat, pääkaupungit ja kansalaisuudet",
+      "url": "https://kotus.fi/nimistonhuolto/nimijulkaisut/maat-paakaupungit-ja-kansalaisuudet/",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-fi-kotus-guide",
+      "title": "Kotus Toponymic Guidelines for Map Editors and Other Editors, §1.1",
+      "url": "https://kotus.fi/wp-content/uploads/2025/04/Toponymic_guidelines_2025.pdf#page=4",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-fi-ipa",
+      "title": "Wiktionary Suomi, Finnish pronunciation",
+      "url": "https://en.wiktionary.org/wiki/Suomi#Finnish",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    }
+  ],
+  "defaults": {
+    "jaNameId": "n-fi-ja",
+    "enNameId": "n-fi-en",
+    "endonymNameId": "n-fi-fi",
+    "endonymReason": "フィンランド語の現行短称を選択し、スウェーデン語名も詳細用に保持する。",
+    "kana": {
+      "pronunciationId": "r-fi-suomi",
+      "renderingId": "r-fi-suomi-kana"
+    },
+    "pronunciationReason": "フィンランド語の IPA の二重母音を「ウオ」で写す暫定案。"
+  }
+}

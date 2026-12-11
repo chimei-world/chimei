@@ -1,0 +1,18 @@
+---
+const dataUrl = `${import.meta.env.BASE_URL}data/places.json`
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Chimei — World Endonym Atlas</title>
+  </head>
+  <body>
+    <main>
+      <h1>Chimei</h1>
+      <p>世界の国・地域の現地名と読みを集めるオープンな地名アトラス。</p>
+      <a href={dataUrl}>公開データ（JSON）</a>
+    </main>
+  </body>
+</html>

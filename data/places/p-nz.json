@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "place": {
+    "id": "p-nz",
+    "inclusionBasis": "m49",
+    "m49": "554",
+    "sourceIds": [
+      "s-nz-m49"
+    ],
+    "publication": {
+      "status": "pending"
+    }
+  },
+  "names": [
+    {
+      "id": "n-nz-mi",
+      "text": "Aotearoa",
+      "languageTag": "mi",
+      "roles": [
+        "endonym"
+      ],
+      "form": "short",
+      "usageNote": "現在の国全体を指す用法を採録。北島を指す用法もある。",
+      "status": "reviewed",
+      "sourceIds": [
+        "s-nz-msd",
+        "s-nz-te-aka"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "n-nz-ja",
+      "text": "ニュージーランド",
+      "languageTag": "ja",
+      "roles": [
+        "common"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-nz-mofa"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "n-nz-en",
+      "text": "New Zealand",
+      "languageTag": "en",
+      "roles": [
+        "common"
+      ],
+      "form": "short",
+      "status": "provisional",
+      "sourceIds": [
+        "s-nz-m49"
+      ],
+      "publication": {
+        "status": "pending"
+      }
+    }
+  ],
+  "pronunciations": [],
+  "sources": [
+    {
+      "id": "s-nz-m49",
+      "title": "UNSD M49",
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-nz-mofa",
+      "title": "外務省 国・地域",
+      "url": "https://www.mofa.go.jp/mofaj/area/index.html",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-nz-msd",
+      "title": "ニュージーランド社会開発省スタイルガイド p.26",
+      "url": "https://www.msd.govt.nz/documents/about-msd-and-our-work/work-programmes/research/children-families-research/appendix-a-msd-style-guide.pdf#page=26",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    },
+    {
+      "id": "s-nz-te-aka",
+      "title": "Te Aka Māori Dictionary: Aotearoa",
+      "url": "https://maoridictionary.co.nz/search?histLoanWords=&idiom=&keywords=Aotearoa&loan=0&phrase=&proverb=0",
+      "accessedOn": "2026-12-11",
+      "usage": "reference"
+    }
+  ],
+  "defaults": {
+    "jaNameId": "n-nz-ja",
+    "enNameId": "n-nz-en",
+    "endonymNameId": "n-nz-mi",
+    "endonymReason": "国全体を指すマオリ語名として、文化的な用法を踏まえて選択する。"
+  }
+}

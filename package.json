@@ -1,0 +1,27 @@
+{
+  "name": "chimei",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "validate:data": "node scripts/validate-data.ts",
+    "test": "node --test scripts/place-data.test.ts",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}
